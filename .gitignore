@@ -45,6 +45,8 @@ vite.svg
 
 # Testing
 .nyc_output/
+playwright-report/
+test-results/
 
 # Temporary files
 tmp/
@@ -62,4 +64,6 @@ dump.rdb
 # Miscellaneous
 .vercel/
 .render/
-```
+
+# Local crash dumps
+bash.exe.stackdump
