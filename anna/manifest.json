@@ -1,0 +1,41 @@
+{
+  "schema": 4,
+  "system_prompt_addendum": "When the user asks for help replying to a customer email, open the AI Email Reply Assistant app. Help the user provide the customer's message and relevant business knowledge, then generate a draft that follows the business's stated policies. Never claim an email was sent. The app only drafts replies; the user remains responsible for reviewing and sending them.",
+  "tags": [
+    "customer-support",
+    "email",
+    "e-commerce",
+    "writing",
+    "business"
+  ],
+  "ui": {
+    "bundle": {
+      "format": "static-spa",
+      "entry": "index.html",
+      "external_origins": []
+    },
+    "views": [
+      {
+        "name": "main",
+        "title": "AI Support Reply Assistant",
+        "default": true,
+        "min_size": {
+          "w": 420,
+          "h": 520
+        },
+        "default_size": {
+          "w": 1040,
+          "h": 760
+        },
+        "max_size": {
+          "w": 1920,
+          "h": 1200
+        },
+        "resizable": true,
+        "movable": true,
+        "single_instance": true,
+        "summary_template": "Draft a customer-support reply"
+      }
+    ]
+  }
+}
