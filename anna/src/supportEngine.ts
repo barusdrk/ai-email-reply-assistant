@@ -15,7 +15,8 @@ import {
   type CustomerContext,
   type SupportPolicy,
   type SupportEngineInput,
-  type SupportEngineResult
+  type SupportEngineResult,
+  type SupportEngineResultInput
 } from "./supportEngineLogic";
 import { validateSupportResult } from "./supportEngineValidation";
 
@@ -239,7 +240,7 @@ export async function generateSupportReply(anna: AnnaLlm, input: SupportInput): 
   }
 
   const modelResult = parseModelResult(response.content.text);
-  const normalized = normalizeResult(modelResult, knowledgeBase, customerMessage, history);
+  const normalized = normalizeResult(modelResult as SupportEngineResultInput, knowledgeBase, customerMessage, history);
   const checks = accountAccessReason
     ? ["Deterministic account-access safeguard: " + accountAccessReason]
     : [];
