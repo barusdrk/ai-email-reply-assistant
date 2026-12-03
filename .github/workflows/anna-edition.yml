@@ -1,0 +1,41 @@
+name: Anna Edition checks
+
+on:
+  push:
+    branches:
+      - feature/anna-founding-builder
+    paths:
+      - "anna/**"
+      - ".github/workflows/anna-edition.yml"
+  pull_request:
+    paths:
+      - "anna/**"
+      - ".github/workflows/anna-edition.yml"
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: anna
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: anna/package-lock.json
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: npm install
+      - name: Type-check
+        run: npm run typecheck
+      - name: Build static bundle
+        run: npm run build
+      - name: Install Anna CLI
+        run: npm install --global @anna-ai/cli
+      - name: Validate Anna app
+        run: anna-app validate --strict
