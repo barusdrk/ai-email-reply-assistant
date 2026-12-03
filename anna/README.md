@@ -8,7 +8,9 @@ An isolated Anna-native edition of the existing AI Email Reply Assistant. This p
 - Anna App Runtime connection through the SDK served by Anna.
 - Anna-hosted LLM calls via `anna.llm.complete()`.
 - App-scoped persistence for business knowledge and support policies.
-- Draft generation, confidence display, missing-information reporting and deterministic high-risk routing.
+- Production support-engine decision logic and reply grounding, including the 75% confidence threshold, sensitive account-access routing, refund/billing review, unsupported-claim sanitization, delivery-timeframe checks and human-review fallbacks.
+- Production support-result validation, support category/sentiment classification, suggested actions, policy issues and missing-information reporting.
+- Anna-hosted LLM generation through the native runtime; no OpenAI SDK or production environment variables are required.
 - No Gmail/Outlook OAuth, external API keys, custom backend, MongoDB dependency, billing, or automatic sending.
 
 Customer email text and generated replies remain in the open UI session. Only business settings are persisted.
@@ -44,9 +46,9 @@ Vite writes the static application bundle to `bundle/`, matching `manifest.json`
 ## Important limitations
 
 - This is an initial Anna integration scaffold, not a marketplace-approved or production-validated release.
-- The support engine is an Anna-specific first-pass implementation. It does not yet import the complete production support-engine pipeline.
+- The deterministic support logic and result validation are ported from `server/src/services/supportEngineLogic.ts` and `server/src/services/supportEngineValidation.ts`. The production OpenAI transport, MongoDB repositories, provider integrations, asynchronous confidence-scoring call and separate AI policy-checker service are intentionally not imported; Anna uses its hosted LLM and the production deterministic grounding/normalization pipeline.
 - The local CLI/harness, Anna Developer Console validation, and in-host testing must be run before submission.
-- Review every generated reply before sending. The app has no email-sending capability.
+- Review every generated reply before sending. The app has no email-sending capability. A `## Heading` in the Knowledge Base field starts a separate knowledge article; labelled `Customer:` and `Agent:` lines in conversation history are parsed as separate turns.
 - Do not add credentials or customer-message retention without a separate privacy and security review.
 
 ## Production SaaS protection
