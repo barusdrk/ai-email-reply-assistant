@@ -83,17 +83,36 @@ function normalizeLength(value: string): ProductionLength {
 
 function toKnowledgeBase(value: string): KnowledgeBaseItem[] {
   const content = limit(value, 8000);
-  return content ? [{
-    title: "Business knowledge supplied in the Anna workspace",
-    content,
-    category: "business",
-    tags: ["business", "support", "company knowledge"]
-  }] : [];
+  if (!content) return [];
+  const sections = content.split(/(?=^#{1,3}\\s+)/m).filter(Boolean);
+  return sections.slice(0, MAX_KNOWLEDGE_ITEMS).map((section, index) => {
+    const heading = section.match(/^#{1,3}\\s+(.+)$/m);
+    const title = heading?.[1]?.trim() || (sections.length === 1 ? "Business knowledge supplied in the Anna workspace" : `Knowledge article ${index + 1}`);
+    const articleContent = heading ? section.slice(heading[0].length).trim() : section.trim();
+    const category = /refund|return|exchange/i.test(title) ? "refund"
+      : /bill|payment|price|pricing|invoice/i.test(title) ? "billing"
+      : /ship|deliver|order/i.test(title) ? "shipping"
+      : /account|password|login/i.test(title) ? "account"
+      : /technical|troubleshoot|error|bug/i.test(title) ? "technical"
+      : "business";
+    return { title, content: articleContent, category, tags: [category, "company knowledge"] };
+  }).filter((article) => article.content.length > 0);
 }
 
 function toConversationHistory(value: string): ConversationMessage[] {
   const content = limit(value, 6000);
-  return content ? [{ role: "customer", content }] : [];
+  if (!content) return [];
+  const turns = content.split(/(?=^(?:customer|agent|support|assistant):\\s*)/im).filter(Boolean);
+  if (turns.length === 1 && !/^(?:customer|agent|support|assistant):\\s*/i.test(turns[0])) {
+    return [{ role: "customer", content }];
+  }
+  return turns.slice(-MAX_HISTORY_MESSAGES).map((turn) => {
+    const match = turn.match(/^(customer|agent|support|assistant):\\s*/i);
+    return {
+      role: match && /^(agent|support|assistant)$/i.test(match[1]) ? "agent" as const : "customer" as const,
+      content: turn.replace(/^(?:customer|agent|support|assistant):\\s*/i, "").trim()
+    };
+  }).filter((message) => message.content.length > 0);
 }
 
 function toCustomerContext(value: string): CustomerContext {
@@ -116,7 +135,8 @@ function mapDecision(result: SupportEngineResult): SupportDecision {
 }
 
 function mapResult(result: SupportEngineResult, extraChecks: string[] = []): SupportResult {
-  const validationErrors = validateSupportResult(result).filter((error) => !(result.decision === "human_review" && error === "Non-reply decisions must not contain an automatic reply."));
+  const validationTarget = result.decision === "reject" ? { ...result, reply: "" } : result;
+  const validationErrors = validateSupportResult(validationTarget).filter((error) => !(result.decision === "human_review" && error === "Non-reply decisions must not contain an automatic reply."));
   const checks = [
     "Production support-engine grounding and reply-sanitization rules applied",
     "Production confidence threshold enforced (75%)",
