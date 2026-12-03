@@ -155,7 +155,9 @@ export default function App() {
               <span className="confidence">AI confidence estimate {Math.round(result.confidence * 100)}%</span>
             </div>
             <textarea className="reply-output" aria-label="Editable generated customer reply" value={result.reply} onChange={(event) => setResult((current) => current ? { ...current, reply: event.target.value } : current)} rows={12}/>
-            <div className="result-detail"><h4>Assessment</h4><p>{result.rationale}</p></div>
+            <div className="result-detail"><h4>Assessment</h4><p>{result.rationale}</p><p className="result-classification">Category: {result.category.replaceAll("_", " ")} · Sentiment: {result.sentiment}</p></div>
+            {result.policyIssues.length > 0 && <div className="result-detail"><h4>Policy issues / review flags</h4><ul>{result.policyIssues.map((item) => <li key={item}>{item}</li>)}</ul></div>}
+            {result.suggestedActions.length > 0 && <div className="result-detail"><h4>Suggested next steps</h4><ul>{result.suggestedActions.map((item) => <li key={item}>{item}</li>)}</ul></div>}
             {result.missingInformation.length > 0 && <div className="result-detail"><h4>Missing information</h4><ul>{result.missingInformation.map((item) => <li key={item}>{item}</li>)}</ul></div>}
             <div className="result-detail"><h4>Safety checks</h4><ul>{result.policyChecks.map((item) => <li key={item}>{item}</li>)}</ul></div>
             <p className="review-warning">Always review the draft against the original customer message and your current company policies before sending. This app never sends emails.</p>
