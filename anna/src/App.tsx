@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import { AnnaAppRuntime, type AnnaRuntime } from "/static/anna-apps/_sdk/latest/index.js";
+// @ts-expect-error The Anna host injects this SDK module at runtime.
+import { AnnaAppRuntime } from "/static/anna-apps/_sdk/latest/index.js";
+
+interface AnnaRuntime {
+  storage: {
+    get(args: { key: string }): Promise<{ value?: unknown }>;
+    set(args: { key: string; value: unknown }): Promise<unknown>;
+  };
+  window: { set_title(args: { title: string }): Promise<unknown> };
+}
 import { generateSupportReply, type SupportResult } from "./supportEngine";
 
 const DEFAULT_KNOWLEDGE = [
@@ -32,7 +41,7 @@ export default function App() {
   useEffect(() => {
     let active = true;
     AnnaAppRuntime.connect()
-      .then(async (runtime) => {
+      .then(async (runtime: AnnaRuntime) => {
         if (!active) return;
         setAnna(runtime);
         await runtime.window.set_title({ title: "AI Support Reply Assistant" });
