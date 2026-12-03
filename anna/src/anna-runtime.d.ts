@@ -1,4 +1,4 @@
-declare module "/static/anna-apps/_sdk/latest/index.js" {
+declare module "*_sdk/latest/index.js" {
   export interface AnnaRuntime {
     appId: string;
     app: { id: number; slug?: string; name?: string } | null;
