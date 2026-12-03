@@ -238,19 +238,6 @@ function getKnowledgeSource(knowledgeBase:KnowledgeBaseItem[]):string{
     .toLowerCase();
 }
 
-function containsKnowledgeSupport(
-  reply:string,
-  knowledgeBase:KnowledgeBaseItem[],
-  patterns:RegExp[],
-):boolean{
-  const source=getKnowledgeSource(knowledgeBase);
-  const replyText=reply.toLowerCase();
-  return patterns.every((pattern)=>{
-    if(!pattern.test(replyText))return true;
-    return pattern.test(source);
-  });
-}
-
 function hasUnsupportedPlaceholders(reply:string):boolean{
   return PLACEHOLDER_PATTERNS.some((pattern)=>{
     pattern.lastIndex=0;
