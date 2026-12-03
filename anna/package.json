@@ -7,7 +7,8 @@
     "dev": "anna-app dev",
     "build": "vite build",
     "validate": "anna-app validate --strict",
-    "validate:manifest": "anna-app validate"
+    "validate:manifest": "anna-app validate",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "react": "^19.2.0",
