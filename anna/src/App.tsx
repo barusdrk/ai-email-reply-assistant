@@ -1,0 +1,168 @@
+import { useEffect, useMemo, useState } from "react";
+import { AnnaAppRuntime, type AnnaRuntime } from "/static/anna-apps/_sdk/latest/index.js";
+import { generateSupportReply, type SupportResult } from "./supportEngine";
+
+const DEFAULT_KNOWLEDGE = [
+  "Add your company's product, shipping, billing, returns and troubleshooting information here.",
+  "Only include facts that support staff are authorized to share with customers."
+].join("\n");
+
+const DEFAULT_POLICIES = [
+  "Do not promise refunds, replacements, delivery dates or account changes unless eligibility and status are confirmed.",
+  "Ask for an order number when needed to investigate an order.",
+  "Never request passwords, one-time codes, verification codes or full payment-card details.",
+  "Escalate security incidents, suspected fraud, legal threats and safety issues to a human specialist."
+].join("\n");
+
+export default function App() {
+  const [anna, setAnna] = useState<AnnaRuntime | null>(null);
+  const [runtimeError, setRuntimeError] = useState("");
+  const [customerEmail, setCustomerEmail] = useState("");
+  const [history, setHistory] = useState("");
+  const [customerContext, setCustomerContext] = useState("");
+  const [knowledgeBase, setKnowledgeBase] = useState(DEFAULT_KNOWLEDGE);
+  const [policies, setPolicies] = useState(DEFAULT_POLICIES);
+  const [tone, setTone] = useState("Professional and empathetic");
+  const [length, setLength] = useState("Medium");
+  const [result, setResult] = useState<SupportResult | null>(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    AnnaAppRuntime.connect()
+      .then(async (runtime) => {
+        if (!active) return;
+        setAnna(runtime);
+        await runtime.window.set_title({ title: "AI Support Reply Assistant" });
+        try {
+          const stored = await runtime.storage.get({ key: "business_settings" });
+          const settings = stored.value as { knowledgeBase?: string; policies?: string; tone?: string; length?: string } | undefined;
+          if (settings) {
+            if (settings.knowledgeBase) setKnowledgeBase(settings.knowledgeBase);
+            if (settings.policies) setPolicies(settings.policies);
+            if (settings.tone) setTone(settings.tone);
+            if (settings.length) setLength(settings.length);
+          }
+        } catch {
+          setSaved(false);
+        }
+      })
+      .catch((cause: unknown) => {
+        if (active) setRuntimeError(cause instanceof Error ? cause.message : "Could not connect to Anna. Open this app inside Anna and try again.");
+      });
+    return () => { active = false; };
+  }, []);
+
+  const canGenerate = useMemo(() => Boolean(anna && customerEmail.trim() && !loading), [anna, customerEmail, loading]);
+
+  async function saveSettings() {
+    if (!anna) return;
+    setError("");
+    try {
+      await anna.storage.set({
+        key: "business_settings",
+        value: { knowledgeBase, policies, tone, length }
+      });
+      setSaved(true);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not save business settings.");
+    }
+  }
+
+  async function generate() {
+    if (!anna || !customerEmail.trim()) return;
+    setLoading(true);
+    setError("");
+    setResult(null);
+    try {
+      const generated = await generateSupportReply(anna, {
+        customerEmail,
+        conversationHistory: history,
+        customerContext,
+        knowledgeBase,
+        policies,
+        tone,
+        length
+      });
+      setResult(generated);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Reply generation failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <main className="app-shell">
+      <header className="topbar">
+        <div className="brand-mark">AR</div>
+        <div className="brand-copy">
+          <h1>AI Email Reply Assistant</h1>
+          <p>Policy-aware customer support drafting</p>
+        </div>
+        <span className={anna ? "connection connected" : "connection"}>{anna ? "Connected to Anna" : "Connecting…"}</span>
+      </header>
+
+      {runtimeError && <div className="notice error" role="alert">{runtimeError}</div>}
+
+      <section className="intro">
+        <p className="eyebrow">CUSTOMER SUPPORT WORKSPACE</p>
+        <h2>Write better support replies, grounded in your business.</h2>
+        <p>Provide the customer message and your company knowledge. The assistant drafts a reply, flags missing information and recommends human review for risky cases.</p>
+      </section>
+
+      <div className="workspace">
+        <section className="panel input-panel">
+          <div className="section-heading">
+            <div><p className="eyebrow">01 / CUSTOMER MESSAGE</p><h3>What did the customer say?</h3></div>
+          </div>
+          <label htmlFor="customer-email">Customer email <span className="required">*</span></label>
+          <textarea id="customer-email" value={customerEmail} onChange={(event) => setCustomerEmail(event.target.value)} placeholder="Paste the customer's email here…" rows={6} maxLength={12000}/>
+          <label htmlFor="history">Previous conversation <span className="optional">Optional</span></label>
+          <textarea id="history" value={history} onChange={(event) => setHistory(event.target.value)} placeholder="Relevant previous messages…" rows={3} maxLength={12000}/>
+          <label htmlFor="context">Customer / account context <span className="optional">Optional</span></label>
+          <textarea id="context" value={customerContext} onChange={(event) => setCustomerContext(event.target.value)} placeholder="Verified order details, account status or relevant customer history…" rows={3} maxLength={6000}/>
+          <div className="section-heading knowledge-heading">
+            <div><p className="eyebrow">02 / BUSINESS CONTEXT</p><h3>Ground the response</h3></div>
+          </div>
+          <label htmlFor="knowledge">Knowledge base</label>
+          <textarea id="knowledge" value={knowledgeBase} onChange={(event) => { setKnowledgeBase(event.target.value); setSaved(false); }} rows={5} maxLength={12000}/>
+          <label htmlFor="policies">Company policies</label>
+          <textarea id="policies" value={policies} onChange={(event) => { setPolicies(event.target.value); setSaved(false); }} rows={5} maxLength={12000}/>
+          <div className="settings-grid">
+            <div><label htmlFor="tone">Reply tone</label><select id="tone" value={tone} onChange={(event) => { setTone(event.target.value); setSaved(false); }}><option>Professional and empathetic</option><option>Friendly and conversational</option><option>Formal</option><option>Concise and direct</option></select></div>
+            <div><label htmlFor="length">Reply length</label><select id="length" value={length} onChange={(event) => { setLength(event.target.value); setSaved(false); }}><option>Short</option><option>Medium</option><option>Detailed</option></select></div>
+          </div>
+          <div className="action-row">
+            <button className="secondary-button" type="button" onClick={saveSettings} disabled={!anna}>Save business settings</button>
+            {saved && <span className="saved-label">Settings saved</span>}
+          </div>
+          <button className="primary-button" type="button" onClick={generate} disabled={!canGenerate}>{loading ? <><span className="spinner"/> Generating reply…</> : "Generate support reply"}</button>
+          <p className="privacy-note">Customer messages and generated replies are kept in this open session only. Business settings are saved to your Anna app storage.</p>
+        </section>
+
+        <section className="panel result-panel">
+          <p className="eyebrow">03 / AI-GENERATED RESULT</p>
+          <h3>Suggested customer reply</h3>
+          {!result && !loading && <div className="empty-state"><div className="empty-icon">✉</div><h4>Your draft will appear here</h4><p>Enter a customer message and generate a reply. The assistant will check for missing information and high-risk issues.</p></div>}
+          {loading && <div className="loading-state"><span className="spinner large"/><p>Reviewing context and drafting a response…</p></div>}
+          {error && <div className="notice error" role="alert">{error}</div>}
+          {result && <div className="result-content">
+            <div className="result-meta">
+              <span className={"decision " + result.decision}>{result.decision === "draft" ? "Draft generated" : result.decision === "review" ? "Human review recommended" : result.decision === "escalate" ? "Escalation required" : "Response blocked"}</span>
+              <span className="confidence">Confidence {Math.round(result.confidence * 100)}%</span>
+            </div>
+            <textarea className="reply-output" aria-label="Generated customer reply" value={result.reply} readOnly rows={12}/>
+            <div className="result-detail"><h4>Assessment</h4><p>{result.rationale}</p></div>
+            {result.missingInformation.length > 0 && <div className="result-detail"><h4>Missing information</h4><ul>{result.missingInformation.map((item) => <li key={item}>{item}</li>)}</ul></div>}
+            <div className="result-detail"><h4>Safety checks</h4><ul>{result.policyChecks.map((item) => <li key={item}>{item}</li>)}</ul></div>
+            <p className="review-warning">Always review the draft against the original customer message and your current company policies before sending. This app never sends emails.</p>
+          </div>}
+        </section>
+      </div>
+      <footer>AI Email Reply Assistant · Anna Edition · Drafts only, human-controlled sending</footer>
+    </main>
+  );
+}
