@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-// @ts-expect-error The Anna host injects this SDK module at runtime.
 import { AnnaAppRuntime } from "/static/anna-apps/_sdk/latest/index.js";
 
 interface AnnaRuntime {
+  llm: {
+    complete(args: { messages: Array<{ role: "user"; content: { type: "text"; text: string } }>; maxTokens: number }): Promise<{ content: { text: string }; stopReason: string }>;
+  };
   storage: {
     get(args: { key: string }): Promise<{ value?: unknown }>;
     set(args: { key: string; value: unknown }): Promise<unknown>;
