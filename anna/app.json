@@ -1,0 +1,9 @@
+{
+  "name": "AI Email Reply Assistant",
+  "slug": "ai-email-reply-assistant",
+  "category": "productivity",
+  "tagline": "Generate accurate customer-support replies grounded in your business knowledge.",
+  "description": "An AI customer-support assistant that drafts helpful, policy-aware email responses from the customer message, conversation context, company knowledge base and support policies. It highlights uncertainty and recommends human review for sensitive or risky cases. The initial Anna edition generates drafts only and never sends email.",
+  "homepage_url": "https://ai-email-reply-assistant-client.vercel.app",
+  "support_url": "https://github.com/barusdrk/ai-email-reply-assistant/issues"
+}
