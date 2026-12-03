@@ -140,7 +140,7 @@ export default function App() {
             {saved && <span className="saved-label">Settings saved</span>}
           </div>
           <button className="primary-button" type="button" onClick={generate} disabled={!canGenerate}>{loading ? <><span className="spinner"/> Generating reply…</> : "Generate support reply"}</button>
-          <p className="privacy-note">Customer messages and generated replies are kept in this open session only. Business settings are saved to your Anna app storage.</p>
+          <p className="privacy-note">This app does not save customer messages or generated replies to its own app storage. Business settings are saved to your Anna app storage.</p>
         </section>
 
         <section className="panel result-panel">
@@ -152,7 +152,7 @@ export default function App() {
           {result && <div className="result-content">
             <div className="result-meta">
               <span className={"decision " + result.decision}>{result.decision === "draft" ? "Draft generated" : result.decision === "review" ? "Human review recommended" : result.decision === "escalate" ? "Escalation required" : "Response blocked"}</span>
-              <span className="confidence">Confidence {Math.round(result.confidence * 100)}%</span>
+              <span className="confidence">AI confidence estimate {Math.round(result.confidence * 100)}%</span>
             </div>
             <textarea className="reply-output" aria-label="Generated customer reply" value={result.reply} readOnly rows={12}/>
             <div className="result-detail"><h4>Assessment</h4><p>{result.rationale}</p></div>
