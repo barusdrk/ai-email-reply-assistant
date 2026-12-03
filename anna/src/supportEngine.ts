@@ -52,20 +52,13 @@ function detectRisk(message: string): { decision: SupportDecision; reason: strin
 
 function parseModelResult(raw: string): Omit<SupportResult, "decision" | "policyChecks"> {
   const cleaned = raw.trim().replace(/^\u0060\u0060\u0060(?:json)?\s*/i, "").replace(/\s*\u0060\u0060\u0060$/, "");
+  let parsed: Record<string, unknown>;
   try {
-    const parsed = JSON.parse(cleaned) as Record<string, unknown>;
-    const reply = typeof parsed.reply === "string" ? parsed.reply.trim() : "";
-    if (!reply) throw new Error("The model returned an empty reply.");
-    const confidence = Number(parsed.confidence);
-    return {
-      reply,
-      confidence: Number.isFinite(confidence) ? Math.max(0, Math.min(1, confidence)) : 0.5,
-      rationale: typeof parsed.rationale === "string" ? parsed.rationale : "Review the reply against your business policies.",
-      missingInformation: Array.isArray(parsed.missingInformation)
-        ? parsed.missingInformation.filter((item): item is string => typeof item === "string").slice(0, 8)
-        : []
-    };
+    parsed = JSON.parse(cleaned) as Record<string, unknown>;
   } catch {
+    if (cleaned.startsWith("{") || cleaned.startsWith("[")) {
+      throw new Error("The AI returned malformed structured output. Please try generating the reply again.");
+    }
     if (raw.trim().length < 8) throw new Error("The AI returned an incomplete response. Please try again.");
     return {
       reply: raw.trim(),
@@ -74,6 +67,18 @@ function parseModelResult(raw: string): Omit<SupportResult, "decision" | "policy
       missingInformation: []
     };
   }
+
+  const reply = typeof parsed.reply === "string" ? parsed.reply.trim() : "";
+  if (!reply) throw new Error("The AI returned structured output without a reply. Please try again.");
+  const confidence = Number(parsed.confidence);
+  return {
+    reply,
+    confidence: Number.isFinite(confidence) ? Math.max(0, Math.min(1, confidence)) : 0.5,
+    rationale: typeof parsed.rationale === "string" ? parsed.rationale : "Review the reply against your business policies.",
+    missingInformation: Array.isArray(parsed.missingInformation)
+      ? parsed.missingInformation.filter((item): item is string => typeof item === "string").slice(0, 8)
+      : []
+  };
 }
 
 export async function generateSupportReply(
@@ -137,6 +142,12 @@ export async function generateSupportReply(
 
   if (response.stopReason === "maxTokens") {
     throw new Error("The AI response was truncated. Try a shorter email or reduce the supplied context.");
+  }
+  if (response.stopReason === "contentFilter") {
+    throw new Error("Anna's AI service filtered this request. Review the message and remove any unnecessary sensitive content before trying again.");
+  }
+  if (response.stopReason === "toolUse") {
+    throw new Error("The AI returned an unexpected tool-use response instead of a draft. Please try again.");
   }
   const parsed = parseModelResult(response.content.text);
   const lowConfidence = parsed.confidence < 0.65;
