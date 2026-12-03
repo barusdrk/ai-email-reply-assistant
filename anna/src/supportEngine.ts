@@ -84,9 +84,9 @@ function normalizeLength(value: string): ProductionLength {
 function toKnowledgeBase(value: string): KnowledgeBaseItem[] {
   const content = limit(value, 8000);
   if (!content) return [];
-  const sections = content.split(/(?=^#{1,3}\\s+)/m).filter(Boolean);
+  const sections = content.split(/(?=^#{1,3}\s+)/m).filter(Boolean);
   return sections.slice(0, MAX_KNOWLEDGE_ITEMS).map((section, index) => {
-    const heading = section.match(/^#{1,3}\\s+(.+)$/m);
+    const heading = section.match(/^#{1,3}\s+(.+)$/m);
     const title = heading?.[1]?.trim() || (sections.length === 1 ? "Business knowledge supplied in the Anna workspace" : `Knowledge article ${index + 1}`);
     const articleContent = heading ? section.slice(heading[0].length).trim() : section.trim();
     const category = /refund|return|exchange/i.test(title) ? "refund"
@@ -102,15 +102,15 @@ function toKnowledgeBase(value: string): KnowledgeBaseItem[] {
 function toConversationHistory(value: string): ConversationMessage[] {
   const content = limit(value, 6000);
   if (!content) return [];
-  const turns = content.split(/(?=^(?:customer|agent|support|assistant):\\s*)/im).filter(Boolean);
-  if (turns.length === 1 && !/^(?:customer|agent|support|assistant):\\s*/i.test(turns[0])) {
+  const turns = content.split(/(?=^(?:customer|agent|support|assistant):\s*)/im).filter(Boolean);
+  if (turns.length === 1 && !/^(?:customer|agent|support|assistant):\s*/i.test(turns[0])) {
     return [{ role: "customer", content }];
   }
   return turns.slice(-MAX_HISTORY_MESSAGES).map((turn) => {
-    const match = turn.match(/^(customer|agent|support|assistant):\\s*/i);
+    const match = turn.match(/^(customer|agent|support|assistant):\s*/i);
     return {
       role: match && /^(agent|support|assistant)$/i.test(match[1]) ? "agent" as const : "customer" as const,
-      content: turn.replace(/^(?:customer|agent|support|assistant):\\s*/i, "").trim()
+      content: turn.replace(/^(?:customer|agent|support|assistant):\s*/i, "").trim()
     };
   }).filter((message) => message.content.length > 0);
 }
