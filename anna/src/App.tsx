@@ -140,7 +140,7 @@ export default function App() {
             {saved && <span className="saved-label">Settings saved</span>}
           </div>
           <button className="primary-button" type="button" onClick={generate} disabled={!canGenerate}>{loading ? <><span className="spinner"/> Generating reply…</> : "Generate support reply"}</button>
-          <p className="privacy-note">This app does not save customer messages or generated replies to its own app storage. Business settings are saved to your Anna app storage.</p>
+          <p className="privacy-note">Customer messages and context are sent to Anna’s hosted AI for reply generation. This app does not save them to its app storage; business settings are saved to your Anna app storage. Data handling for AI processing is subject to Anna’s platform policies.</p>
         </section>
 
         <section className="panel result-panel">
@@ -154,7 +154,7 @@ export default function App() {
               <span className={"decision " + result.decision}>{result.decision === "draft" ? "Draft generated" : result.decision === "review" ? "Human review recommended" : result.decision === "escalate" ? "Escalation required" : "Response blocked"}</span>
               <span className="confidence">AI confidence estimate {Math.round(result.confidence * 100)}%</span>
             </div>
-            <textarea className="reply-output" aria-label="Generated customer reply" value={result.reply} readOnly rows={12}/>
+            <textarea className="reply-output" aria-label="Editable generated customer reply" value={result.reply} onChange={(event) => setResult((current) => current ? { ...current, reply: event.target.value } : current)} rows={12}/>
             <div className="result-detail"><h4>Assessment</h4><p>{result.rationale}</p></div>
             {result.missingInformation.length > 0 && <div className="result-detail"><h4>Missing information</h4><ul>{result.missingInformation.map((item) => <li key={item}>{item}</li>)}</ul></div>}
             <div className="result-detail"><h4>Safety checks</h4><ul>{result.policyChecks.map((item) => <li key={item}>{item}</li>)}</ul></div>
