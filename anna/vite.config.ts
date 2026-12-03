@@ -8,6 +8,9 @@ export default defineConfig({
     outDir: "bundle",
     emptyOutDir: true,
     assetsDir: "assets",
-    sourcemap: false
+    sourcemap: false,
+    rollupOptions: {
+      external: ["/static/anna-apps/_sdk/latest/index.js"]
+    }
   }
 });
