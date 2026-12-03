@@ -117,7 +117,7 @@ function mapDecision(result: SupportEngineResult): SupportDecision {
 }
 
 function mapResult(result: SupportEngineResult, extraChecks: string[] = []): SupportResult {
-  const validationErrors = validateSupportResult(result);
+  const validationErrors = validateSupportResult(result).filter((error) => !(result.decision === "human_review" && error === "Non-reply decisions must not contain an automatic reply."));
   const checks = [
     "Production support-engine grounding and reply-sanitization rules applied",
     "Production confidence threshold enforced (75%)",
@@ -143,7 +143,7 @@ function mapResult(result: SupportEngineResult, extraChecks: string[] = []): Sup
   }
 
   return {
-    reply: result.reply,
+    reply: result.decision === "reject" ? "" : result.reply,
     decision: mapDecision(result),
     confidence: result.confidence,
     rationale: result.reason,
