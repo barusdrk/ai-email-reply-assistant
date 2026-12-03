@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+// The Anna host injects this SDK at runtime; it is intentionally unavailable to local npm installs.
+// @ts-expect-error Anna-host SDK module is provided by the Anna app environment.
 import { AnnaAppRuntime } from "/static/anna-apps/_sdk/latest/index.js";
 
 interface AnnaRuntime {
