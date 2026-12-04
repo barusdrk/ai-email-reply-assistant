@@ -3,8 +3,7 @@ const sections = [
     title: "1. Who operates this service",
     body: (
       <>
-        <p>AI Email Reply Assistant is operated by Derek Barus. For privacy questions or requests, contact <a className="font-medium text-(--accent-text) underline" href="mailto:barusdrk@gmail.com">barusdrk@gmail.com</a>.</p>
-        <p>This notice applies to the web application and its related email-support features. The service is operated by Derek Barus, established in Italy. For privacy matters, use the contact details below. The operator's full legal name and postal address must be completed here before the service is offered publicly.</p>
+        <p>AI Email Reply Assistant is operated by Derek Barus in Italy. For privacy questions or requests, contact <a className="font-medium text-(--accent-text) underline" href="mailto:barusdrk@gmail.com">barusdrk@gmail.com</a>. The operator's full legal identity and postal contact address must be added before the service is offered publicly.</p>
         <p><strong>Business-customer distinction:</strong> when a business customer uses the service to process its customers' or employees' email and CRM information, that business will generally act as the data controller and the service will generally process that information on the business's documented instructions. The service operator acts as a separate controller for its own account administration, billing, security, and service-management purposes. The actual roles depend on the processing activity and applicable law.</p>
       </>
     ),
@@ -113,8 +112,10 @@ const sections = [
   {
     title: "9. International processing",
     body: (
-      <p>The service's hosting locations, support-access locations, and the countries in which each connected provider processes or can access data must be checked against the actual account regions, product plans, and contractual terms. Where personal data is transferred outside the European Economic Area, the transfer must rely on a valid GDPR Chapter V mechanism, such as an applicable European Commission adequacy decision or the Commission's Standard Contractual Clauses, together with any supplementary measures required by the circumstances. A provider's general privacy policy alone does not establish that a particular transfer is lawful.</p>
+      <>
+        <p>The service's hosting locations, support-access locations, and the countries in which each connected provider processes or can access data must be checked against the actual account regions, product plans, and contractual terms. Where personal data is transferred outside the European Economic Area, the transfer must rely on a valid GDPR Chapter V mechanism, such as an applicable European Commission adequacy decision or the Commission's Standard Contractual Clauses, together with any supplementary measures required by the circumstances. A provider's general privacy policy alone does not establish that a particular transfer is lawful.</p>
         <p>Before this service is used with live personal data, the operator must document the destination countries and transfer mechanism for each provider, including any onward transfers, and make the relevant safeguards available to customers and data subjects as required. You may contact <a className="text-(--accent-text) underline" href="mailto:barusdrk@gmail.com">barusdrk@gmail.com</a> to request information about the transfer safeguards currently applicable to a particular integration. This information must be completed and verified before public launch.</p>
+      </>
     ),
   },
   {
