@@ -155,7 +155,10 @@ export async function deleteAccount(userId: string) {
       userId: userObjectId,
     }),
     ApprovalModel.deleteMany({
-      userId: userObjectId,
+      $or: [
+        { requesterId: userObjectId },
+        { reviewerId: userObjectId },
+      ],
     }),
     AuditLogModel.deleteMany({
       userId: userObjectId,
