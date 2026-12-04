@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import SidebarLayout from "./components/SidebarLayout";
 import { useAuth } from "./context/AuthContext.js";
 
+const Privacy = lazy(() => import("./pages/Privacy.js"));
 const Login = lazy(() => import("./pages/Login.js"));
 const Dashboard = lazy(() => import("./pages/Dashboard.js"));
 const Inbox = lazy(() => import("./pages/Inbox.js"));
@@ -20,6 +21,7 @@ export default function App() {
     <BrowserRouter>
       <Suspense fallback={<PageLoading />}>
         <Routes>
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="/login" element={<Login />} />
           <Route path="/" element={<ProtectedRoute><AppLayout><Dashboard /></AppLayout></ProtectedRoute>} />
           <Route path="/dashboard" element={<ProtectedRoute><AppLayout><Dashboard /></AppLayout></ProtectedRoute>} />
