@@ -10,6 +10,7 @@
     "start": "node dist/index.js",
     "start:support-processing-worker": "node dist/workers/supportProcessingWorker.js",
     "migrate:email-support-processing": "tsx src/migrations/20260925_add_email_support_processing.ts",
+    "migrate:encrypt-connected-account-tokens": "tsx src/migrations/20261204_encrypt_connected_account_tokens.ts",
     "backfill:knowledge-base": "tsx src/scripts/backfillKnowledgeBaseEmbeddings.ts",
     "test": "vitest run --config vitest.config.ts",
     "test:watch": "vitest --config vitest.config.ts"
