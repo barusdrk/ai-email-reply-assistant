@@ -33,7 +33,9 @@ describe("OAuth token encryption", () => {
   it("rejects tampered ciphertext", () => {
     process.env.TOKEN_ENCRYPTION_KEY = Buffer.alloc(32, 9).toString("base64");
     const encrypted = encrypt("tamper-check");
-    const changed = encrypted.slice(0, -1) + (encrypted.endsWith("A") ? "B" : "A");
+    const parts = encrypted.split(":");
+    parts[2] = (parts[2].startsWith("A") ? "B" : "A") + parts[2].slice(1);
+    const changed = parts.join(":");
     expect(() => decrypt(changed)).toThrow("Failed to decrypt value.");
   });
 });
