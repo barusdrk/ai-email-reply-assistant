@@ -12,6 +12,7 @@ import SubscriptionModel from "../models/Subscription.js";
 import CustomerModel from "../models/Customer.js";
 import OrderModel from "../models/Order.js";
 import HubSpotAccountModel from "../models/HubSpotAccount.js";
+import KnowledgeBaseArticleModel from "../models/KnowledgeBaseArticle.js";
 
 const AVATAR_DATA_URL_PATTERN = /^data:(image\/(?:jpeg|png|gif|webp));base64,([A-Za-z0-9+/]+={0,2})$/;
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
@@ -181,6 +182,9 @@ export async function deleteAccount(userId: string) {
       userId: userObjectId,
     }),
     HubSpotAccountModel.deleteMany({
+      userId: userObjectId,
+    }),
+    KnowledgeBaseArticleModel.deleteMany({
       userId: userObjectId,
     }),
   ]);
