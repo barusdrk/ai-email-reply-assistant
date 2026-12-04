@@ -134,8 +134,8 @@ export default function App() {
           <textarea id="customer-email" value={customerEmail} onChange={(event) => setCustomerEmail(event.target.value)} placeholder="Paste the customer's email here…" rows={6} maxLength={12000}/>
           <label htmlFor="history">Previous conversation <span className="optional">Optional</span></label>
           <textarea id="history" value={history} onChange={(event) => setHistory(event.target.value)} placeholder="Relevant previous messages…" rows={3} maxLength={12000}/>
-          <label htmlFor="context">Customer / account context <span className="optional">Optional</span></label>
-          <textarea id="context" value={customerContext} onChange={(event) => setCustomerContext(event.target.value)} placeholder="Verified order details, account status or relevant customer history…" rows={3} maxLength={6000}/>
+          <label htmlFor="context">Additional customer context (unverified) <span className="optional">Optional</span></label>
+          <textarea id="context" value={customerContext} onChange={(event) => setCustomerContext(event.target.value)} placeholder="Relevant details supplied by the customer or support agent. These are treated as unverified, not as proof of account status or completed actions…" rows={3} maxLength={6000}/>
           <div className="section-heading knowledge-heading">
             <div><p className="eyebrow">02 / BUSINESS CONTEXT</p><h3>Ground the response</h3></div>
           </div>
