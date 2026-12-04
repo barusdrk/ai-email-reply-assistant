@@ -4,7 +4,8 @@ const sections = [
     body: (
       <>
         <p>AI Email Reply Assistant is operated by Derek Barus. For privacy questions or requests, contact <a className="font-medium text-(--accent-text) underline" href="mailto:barusdrk@gmail.com">barusdrk@gmail.com</a>.</p>
-        <p>This notice applies to the web application and its related email-support features. It is intended to explain the service's current data practices; it is not a substitute for advice about your organisation's own obligations when using the service.</p>
+        <p>This notice applies to the web application and its related email-support features. The service is operated by Derek Barus, established in Italy. For privacy matters, use the contact details below. The operator's full legal name and postal address must be completed here before the service is offered publicly.</p>
+        <p><strong>Business-customer distinction:</strong> when a business customer uses the service to process its customers' or employees' email and CRM information, that business will generally act as the data controller and the service will generally process that information on the business's documented instructions. The service operator acts as a separate controller for its own account administration, billing, security, and service-management purposes. The actual roles depend on the processing activity and applicable law.</p>
       </>
     ),
   },
@@ -70,7 +71,18 @@ const sections = [
     body: (
       <>
         <p>Information is used to create and secure accounts, connect email and CRM services, synchronize and display messages, generate and manage replies, operate approval and escalation workflows, send messages when authorized, provide subscriptions, troubleshoot errors, prevent abuse, and maintain the service.</p>
-        <p>Depending on the context, processing is necessary to provide the service you request, to pursue legitimate interests such as service security and improvement, to comply with legal obligations, or based on permissions and choices you make when connecting third-party accounts.</p>
+        <p>The intended legal basis depends on the purpose and the role of the parties. For the operator's own processing, account creation and delivery of paid or requested service features are generally based on Article 6(1)(b) GDPR (contract or pre-contractual steps); invoicing, tax and other mandatory recordkeeping are based on Article 6(1)(c) (legal obligation); and service security, fraud prevention, troubleshooting and proportionate service administration may be based on Article 6(1)(f) (legitimate interests), following a balancing assessment. Where a feature genuinely relies on consent, processing is based on Article 6(1)(a), and consent can be withdrawn at any time without affecting processing already carried out lawfully.</p>
+        <p>For customer-support email and CRM data processed on behalf of a business customer, the business customer is responsible for identifying and documenting its legal basis and providing required notices to the people whose data it handles. The service processes that information under the business customer's documented instructions and an appropriate data-processing agreement. Connecting a mailbox is an authorisation to access the selected integration; it is not automatically the GDPR legal basis for every item of personal data in that mailbox.</p>
+      </>
+    ),
+  },
+  {
+    title: "7. Business-customer processing and processor terms",
+    body: (
+      <>
+        <p>When a business customer uses the service to handle personal data in support emails, customer records, or connected CRM systems, the business customer generally determines the purposes and essential means of that processing and acts as controller. The service operator generally acts as processor and handles that data only on documented instructions, subject to the applicable data-processing agreement.</p>
+        <p>Before a business customer uploads or connects personal data, the parties must put in place the required Article 28 GDPR data-processing agreement. It should address the subject matter and duration of processing, nature and purposes, types of personal data, categories of data subjects, documented instructions, confidentiality, security, sub-processors, assistance with rights requests and incidents, audits, and return or deletion of data at the end of the service.</p>
+        <p>The business customer remains responsible for ensuring that it has a lawful basis to use the mailbox and CRM data, that people receive the required privacy information, and that its use of AI-generated replies is appropriate. The service operator remains responsible for its own controller activities and for the processor obligations that apply to it.</p>
       </>
     ),
   },
@@ -78,8 +90,8 @@ const sections = [
     title: "7. Storage, retention, and security",
     body: (
       <>
-        <p>Application data is stored in the service database and hosting environment. We retain account and associated application records while the account remains active and as needed to operate the service, resolve disputes, meet legal obligations, and protect the service.</p>
-        <p>The service does not currently publish a fixed deletion timetable for backups, infrastructure logs, or records held by third-party providers. After an account deletion request, records removed from the live application may remain for a limited period in backups or provider systems, or where retention is legally required. Third-party AI, email, CRM, payment, and hosting providers apply their own retention policies.</p>
+        <p>Application data is stored in the service database and hosting environment. Account and operational records are retained while an account is active for as long as needed to provide the service. After account deletion, the application deletion workflow removes the categories of live application records listed in section 8. This policy does not currently specify a fixed number of days for completion of deletion from backups, infrastructure logs, or third-party systems; those periods depend on the relevant provider's documented retention and backup schedules. This is a material item that the operator must verify, document, and publish before accepting live customer data.</p>
+        <p>Records required for tax, accounting, legal claims, fraud prevention, or security may be retained for the period required or permitted by applicable law, with access restricted to that purpose. The operator must establish a retention schedule for each such category rather than retain all data indefinitely. Third-party AI, email, CRM, payment, and hosting providers apply their own retention policies; their retention terms must be checked for the specific plans and configurations used.</p>
         <p>We use safeguards intended to protect information, including password hashing, authenticated and user-scoped application access, and encrypted storage for HubSpot OAuth tokens. Security cannot be guaranteed absolutely. OAuth credentials for other integrations are stored by the application to maintain the connections; do not connect an account unless you are comfortable granting the permissions displayed by the provider.</p>
       </>
     ),
@@ -101,14 +113,16 @@ const sections = [
   {
     title: "9. International processing",
     body: (
-      <p>The service and its providers may process information in countries other than the country where you are located. Where applicable, transfers are subject to the safeguards and legal requirements imposed by data-protection law and the relevant provider arrangements.</p>
+      <p>The service's hosting locations, support-access locations, and the countries in which each connected provider processes or can access data must be checked against the actual account regions, product plans, and contractual terms. Where personal data is transferred outside the European Economic Area, the transfer must rely on a valid GDPR Chapter V mechanism, such as an applicable European Commission adequacy decision or the Commission's Standard Contractual Clauses, together with any supplementary measures required by the circumstances. A provider's general privacy policy alone does not establish that a particular transfer is lawful.</p>
+        <p>Before this service is used with live personal data, the operator must document the destination countries and transfer mechanism for each provider, including any onward transfers, and make the relevant safeguards available to customers and data subjects as required. You may contact <a className="text-(--accent-text) underline" href="mailto:barusdrk@gmail.com">barusdrk@gmail.com</a> to request information about the transfer safeguards currently applicable to a particular integration. This information must be completed and verified before public launch.</p>
     ),
   },
   {
     title: "10. Your data protection rights",
     body: (
       <>
-        <p>If the GDPR or another applicable data-protection law applies, you may have rights to access, correct, erase, restrict, or object to certain processing, and to receive a copy of certain information. You may also have the right to lodge a complaint with your local supervisory authority. In Italy, this is the <a className="text-(--accent-text) underline" href="https://www.garanteprivacy.it/" target="_blank" rel="noreferrer">Garante per la protezione dei dati personali</a>.</p>
+        <p>Depending on the circumstances and applicable law, you may have the right to access personal data, correct inaccurate data, request erasure or restriction, object to processing based on legitimate interests, and receive data you provided in a structured, commonly used, machine-readable format where the right to data portability applies. Where processing is based on consent, you may withdraw consent at any time. You may also lodge a complaint with a supervisory authority; in Italy this is the <a className="text-(--accent-text) underline" href="https://www.garanteprivacy.it/" target="_blank" rel="noreferrer">Garante per la protezione dei dati personali</a>. These rights are subject to the conditions and exceptions in applicable law.</p>
+        <p>Where the service acts as a processor for a business customer, requests relating to that customer's support mailbox or CRM data should generally be directed to that business customer, which is responsible for responding as controller. The service will assist the customer as required by the data-processing agreement and applicable law.</p>
         <p>To exercise a right or ask a question, contact <a className="font-medium text-(--accent-text) underline" href="mailto:barusdrk@gmail.com">barusdrk@gmail.com</a>. We may need to verify your identity before responding.</p>
       </>
     ),
