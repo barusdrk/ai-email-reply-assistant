@@ -91,7 +91,7 @@ const sections = [
         <ul className="list-disc space-y-2 pl-6">
           <li>You can disconnect Gmail or Outlook from the connected-account settings. This stops ongoing access through that connection but does not automatically delete previously synchronized records.</li>
           <li>You can review and change account settings and connected integrations within the application.</li>
-          <li>You can delete your account from Settings. The application deletion workflow removes the account and associated application records, including synchronized email records, drafts, customer records, orders, approvals, audit records, connected-account credentials, notifications, settings, and subscription records.</li>
+          <li>You can delete your account from Settings. The application deletion workflow removes the account and associated application records, including synchronized email records, drafts, customer records, orders, knowledge-base articles, approvals, audit records, connected-account credentials, notifications, settings, and subscription records.</li>
           <li>You can also email <a className="font-medium text-(--accent-text) underline" href="mailto:barusdrk@gmail.com">barusdrk@gmail.com</a> to ask a privacy question or request access, correction, or deletion assistance.</li>
         </ul>
         <p>Deletion from the application does not delete messages in your original Gmail or Outlook mailbox, data already sent to third-party providers, payment records those providers must retain, or copies retained in backups and logs during their applicable retention periods.</p>
