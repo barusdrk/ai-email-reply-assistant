@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 const sections = [
   {
     title: "1. Who operates this service",
