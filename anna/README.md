@@ -15,7 +15,9 @@ An isolated Anna-native edition of the existing AI Email Reply Assistant. This p
 - Anna-hosted LLM generation through the native runtime; no OpenAI SDK or production environment variables are required.
 - No Gmail/Outlook OAuth, external API keys, custom backend, MongoDB dependency, billing, or automatic sending.
 
-Customer email text and generated replies remain in the open UI session. Only business settings are persisted.
+Customer email text, additional context and generated replies remain in the open UI session. Only business settings are persisted.
+
+Additional customer/account context entered in the UI is unverified free text. It cannot establish identity, account ownership, order or payment status, refund eligibility, authorization or completed actions. The generation prompt explicitly instructs the model not to treat it as verified evidence.
 
 ## Prerequisites
 
