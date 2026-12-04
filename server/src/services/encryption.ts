@@ -1,5 +1,4 @@
 import crypto from "crypto";
-import { env } from "../config/env.js";
 
 const ALGORITHM = "aes-256-gcm";
 const IV_LENGTH = 12;
@@ -8,7 +7,7 @@ const KEY_LENGTH = 32;
 const VERSION = "v1";
 
 function getKey(): Buffer {
-  const rawKey = env.TOKEN_ENCRYPTION_KEY;
+  const rawKey = process.env.TOKEN_ENCRYPTION_KEY;
   if (!rawKey) throw new Error("TOKEN_ENCRYPTION_KEY is not configured.");
   const key = Buffer.from(rawKey, "base64");
   if (key.length !== KEY_LENGTH) throw new Error("TOKEN_ENCRYPTION_KEY must be a 32-byte base64 key.");
