@@ -148,7 +148,7 @@ describe("Anna-hosted generation safeguards", () => {
       customerEmail: "How do I refresh the connection?",
       conversationHistory: "",
       customerContext: "",
-      knowledgeBase: "## Troubleshooting\\nRestart the application to refresh the connection.",
+      knowledgeBase: "## Troubleshooting\nRestart the application to refresh the connection.",
       policies: "Do not claim an action was completed unless confirmed.",
       tone: "Professional",
       length: "Medium"
@@ -192,7 +192,7 @@ describe("Anna-hosted generation safeguards", () => {
       customerEmail: "How do I refresh the connection?",
       conversationHistory: "",
       customerContext: "",
-      knowledgeBase: "## Troubleshooting\\nRestart the application to refresh the connection.",
+      knowledgeBase: "## Troubleshooting\nRestart the application to refresh the connection.",
       policies: "Never recommend restarting the application.",
       tone: "Professional",
       length: "Medium"
@@ -229,7 +229,7 @@ describe("Anna-hosted generation safeguards", () => {
       customerEmail: "How do I refresh the connection?",
       conversationHistory: "",
       customerContext: "",
-      knowledgeBase: "## Troubleshooting\\nRestart the application to refresh the connection.",
+      knowledgeBase: "## Troubleshooting\nRestart the application to refresh the connection.",
       policies: "",
       tone: "Professional",
       length: "Medium"
