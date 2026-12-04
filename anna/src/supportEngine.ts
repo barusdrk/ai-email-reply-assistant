@@ -387,7 +387,7 @@ export async function generateSupportReply(anna: AnnaLlm, input: SupportInput): 
     ...suggestions.map(suggestion => `Policy suggestion: ${suggestion}`)
   ];
 
-  const requiresReview = combinedConfidence < 0.75 || violations.length > 0;
+  const requiresReview = combinedConfidence < 0.75 || violations.length > 0 || warnings.length > 0;
   const assessedResult: SupportEngineResult = {
     ...normalized,
     confidence: combinedConfidence,
@@ -397,7 +397,9 @@ export async function generateSupportReply(anna: AnnaLlm, input: SupportInput): 
       ? "The independent policy checker identified a potential policy violation: " + violations[0]
       : combinedConfidence < 0.75
         ? "The independent confidence assessment was below the 75% threshold."
-        : normalized.reason,
+        : warnings.length > 0
+          ? "The independent policy assessment identified a warning requiring human review."
+          : normalized.reason,
     policyIssues: [...new Set([...normalized.policyIssues, ...violations])],
     suggestedActions: [...new Set([...normalized.suggestedActions, ...suggestions])]
   };
