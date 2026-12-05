@@ -162,7 +162,7 @@ describe("Anna-hosted generation safeguards", () => {
     expect(result.decision).toBe("draft");
     expect(result.confidence).toBeCloseTo(0.91);
     expect(result.reply).toContain("restart the application");
-    expect(result.policyChecks.some((item) => /assessment: \\d+\\/100/.test(item))).toBe(false);
+    expect(result.policyChecks.every((item) => !item.includes("/100"))).toBe(true);
   });
 
   it("routes a draft to human review when the independent policy checker finds a violation", async () => {
