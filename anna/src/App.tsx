@@ -40,6 +40,7 @@ export default function App() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -83,11 +84,22 @@ export default function App() {
     }
   }
 
+  async function copyReply() {
+    if (!result?.reply.trim()) return;
+    try {
+      await navigator.clipboard.writeText(result.reply);
+      setCopyStatus("Draft copied");
+    } catch {
+      setCopyStatus("Copy unavailable in this environment. Select the draft text to copy it.");
+    }
+  }
+
   async function generate() {
     if (!anna || !customerEmail.trim()) return;
     setLoading(true);
     setError("");
     setResult(null);
+    setCopyStatus("");
     try {
       const generated = await generateSupportReply(anna, {
         customerEmail,
@@ -164,13 +176,21 @@ export default function App() {
           {result && <div className="result-content">
             <div className="result-meta">
               <span className={"decision " + result.decision}>{result.decision === "draft" ? "Draft generated" : result.decision === "review" ? "Human review recommended" : result.decision === "escalate" ? "Escalation required" : "Response blocked"}</span>
-              <span className="confidence">AI confidence estimate {Math.round(result.confidence * 100)}%</span>
+              <span className="confidence" title="Qualitative model estimate, not a calibrated probability.">{result.decision === "blocked" ? "No usable draft" : `Draft quality: ${result.confidence >= 0.85 ? "High" : result.confidence >= 0.75 ? "Moderate" : "Low"}`}</span>
             </div>
-            <textarea className="reply-output" aria-label="Editable generated customer reply" value={result.reply} onChange={(event) => setResult((current) => current ? { ...current, reply: event.target.value } : current)} rows={12}/>
+            {result.reply.trim() && <div className="reply-actions">
+              <button className="secondary-button" type="button" onClick={copyReply}>Copy draft</button>
+              <span className="copy-status" role="status" aria-live="polite">{copyStatus}</span>
+            </div>}
+            {result.reply.trim()
+              ? <textarea className="reply-output" aria-label="Editable generated customer reply" value={result.reply} onChange={(event) => { setResult((current) => current ? { ...current, reply: event.target.value } : current); setCopyStatus(""); }} rows={12}/>
+              : <div className="notice error" role="status">No customer reply was produced. Follow the review flags and suggested next steps below.</div>}
             <div className="result-detail"><h4>Assessment</h4><p>{result.rationale}</p><p className="result-classification">Category: {result.category.replaceAll("_", " ")} · Sentiment: {result.sentiment}</p></div>
             {result.policyIssues.length > 0 && <div className="result-detail"><h4>Policy issues / review flags</h4><ul>{result.policyIssues.map((item) => <li key={item}>{item}</li>)}</ul></div>}
             {result.suggestedActions.length > 0 && <div className="result-detail"><h4>Suggested next steps</h4><ul>{result.suggestedActions.map((item) => <li key={item}>{item}</li>)}</ul></div>}
-            {result.missingInformation.length > 0 && <div className="result-detail"><h4>Missing information</h4><ul>{result.missingInformation.map((item) => <li key={item}>{item}</li>)}</ul></div>}
+            <div className="result-detail"><h4>Missing information</h4>{result.missingInformation.length > 0
+              ? <ul>{result.missingInformation.map((item) => <li key={item}>{item}</li>)}</ul>
+              : <p>No additional information was identified as necessary for this response.</p>}</div>
             <div className="result-detail"><h4>Safety checks</h4><ul>{result.policyChecks.map((item) => <li key={item}>{item}</li>)}</ul></div>
             <p className="review-warning">Always review the draft against the original customer message and your current company policies before sending. This app never sends emails.</p>
           </div>}
