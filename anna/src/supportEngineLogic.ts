@@ -394,12 +394,12 @@ function buildAccountAccessHumanReviewReply(reason:string):string{
     return "Thank you for reporting the potential unauthorized access to your account. This is a security concern that requires review by your support team. For your protection, please do not share your password or verification codes by email. Account-specific guidance should wait until the issue has been reviewed.";
   }
   if(reason.includes("account is locked")){
-    return "Thank you for letting us know that you're locked out of your account. We've flagged this account-access issue for human review. Our team must review the issue before providing account-specific guidance.";
+    return "Thank you for letting us know that you're locked out of your account. This account-access issue requires human review before account-specific guidance can be provided.";
   }
   if(reason.includes("password recovery")){
-    return "Thank you for letting us know that you haven't received the password-reset email. We've flagged this account-access issue for human review. Our team must review the issue before providing account-specific guidance.";
+    return "Thank you for letting us know that you haven't received the password-reset email. This account-access issue requires human review before account-specific guidance can be provided.";
   }
-  return "Thank you for contacting us about your account. We've flagged this account-access issue for human review. Our team must review the issue before providing account-specific guidance.";
+  return "Thank you for contacting us about your account. This account-access issue requires human review before account-specific guidance can be provided.";
 }
 
 function buildGroundedHumanReviewReply(
@@ -408,13 +408,13 @@ function buildGroundedHumanReviewReply(
 ):string{
   const source=getKnowledgeSource(knowledgeBase);
   if(/\b(price|pricing|subscription|plans?|monthly cost|how much)\b/i.test(customerMessage)&&!/\b(price|pricing|subscription fee|monthly fee|\$\s?\d|€\s?\d)\b/i.test(source)){
-    return "Thank you for your interest in our product. The information currently available to us does not include verified pricing or subscription-plan details, so we cannot provide an accurate price. Our team would need to confirm the available plans and pricing before giving you those details.";
+    return "Thank you for your interest in our product. The information available here does not include verified pricing or subscription-plan details, so we cannot provide an accurate price.";
   }
   if(isRefundRequest(customerMessage,knowledgeBase)){
     const refundPolicy=knowledgeBase.find((item)=>/refund/i.test(`${item.title} ${item.category??""} ${item.content}`));
     const deadline=refundPolicy?.content.match(/(?:within|up to)\s+(\d+)\s+days?\s+of\s+purchase/i)?.[1];
     if(deadline){
-      return `Thank you for contacting us about your refund request. Our documented policy requires refund requests to be submitted within ${deadline} days of purchase. As your purchase was made outside that period, your request requires human review. The information available does not confirm whether an exception can be made.`;
+      return `Thank you for contacting us about your refund request. Our documented policy requires refund requests to be submitted within ${deadline} days of purchase. Based on the purchase date you provided, your request is outside that period and requires human review. The information available does not confirm whether an exception can be made.`;
     }
   }
   const confirmationArticle=knowledgeBase.find((item)=>{
