@@ -378,13 +378,11 @@ export async function generateSupportReply(anna: AnnaLlm, input: SupportInput): 
   const warnings = [...new Set([...policyAssessment.warnings, ...deterministicWarnings])].slice(0, 10);
   const suggestions = [...new Set(policyAssessment.suggestions)].slice(0, 10);
   const combinedConfidence = Math.min(normalized.confidence, confidenceAssessment.score / 100);
+  // Keep the numeric model assessments internal: they are useful for routing,
+  // but are not calibrated probabilities and should not be presented as certainty.
   const assessmentChecks = [
     ...checks,
-    `Independent confidence assessment: ${confidenceAssessment.score}/100`,
-    ...confidenceAssessment.reasons.map(reason => `Confidence: ${reason}`),
-    `Independent policy compliance assessment: ${policyAssessment.score}/100`,
-    ...warnings.map(warning => `Policy warning: ${warning}`),
-    ...suggestions.map(suggestion => `Policy suggestion: ${suggestion}`)
+    ...warnings.map(warning => `Review flag: ${warning}`)
   ];
 
   const requiresReview = combinedConfidence < 0.75 || violations.length > 0 || warnings.length > 0;
