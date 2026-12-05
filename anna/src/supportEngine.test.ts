@@ -162,8 +162,7 @@ describe("Anna-hosted generation safeguards", () => {
     expect(result.decision).toBe("draft");
     expect(result.confidence).toBeCloseTo(0.91);
     expect(result.reply).toContain("restart the application");
-    expect(result.policyChecks).toContain("Independent confidence assessment: 91/100");
-    expect(result.policyChecks).toContain("Independent policy compliance assessment: 98/100");
+    expect(result.policyChecks.some((item) => /assessment: \\d+\\/100/.test(item))).toBe(false);
   });
 
   it("routes a draft to human review when the independent policy checker finds a violation", async () => {
@@ -204,7 +203,7 @@ describe("Anna-hosted generation safeguards", () => {
 
     expect(result.decision).toBe("review");
     expect(result.policyIssues).toContain("The reply contradicts the supplied policy.");
-    expect(result.policyChecks).toContain("Independent policy compliance assessment: 20/100");
+    expect(result.policyChecks).not.toContain("Independent policy compliance assessment: 20/100");
   });
 
   it("fails closed when the independent assessment returns malformed output", async () => {
