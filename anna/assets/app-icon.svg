@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">AI Email Reply Assistant</title>
+  <desc id="desc">Envelope with a verified shield and AI sparkle.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07152f"/><stop offset="1" stop-color="#102b55"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M92 174a22 22 0 0 1 22-22h284a22 22 0 0 1 22 22v164a22 22 0 0 1-22 22H114a22 22 0 0 1-22-22z" fill="none" stroke="#f8fafc" stroke-width="20" stroke-linejoin="round"/>
+  <path d="m105 169 151 121 151-121" fill="none" stroke="#f8fafc" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m380 75 13 32 32 13-32 13-13 32-13-32-32-13 32-13z" fill="#22d3ee"/>
+  <path d="m350 300 68 23v49c0 52-35 88-68 105-33-17-68-53-68-105v-49z" fill="url(#accent)" stroke="#07152f" stroke-width="12" stroke-linejoin="round"/>
+  <path d="m319 370 22 22 43-48" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
