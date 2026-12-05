@@ -176,7 +176,7 @@ export default function App() {
           {result && <div className="result-content">
             <div className="result-meta">
               <span className={"decision " + result.decision}>{result.decision === "draft" ? "Draft generated" : result.decision === "review" ? "Human review recommended" : result.decision === "escalate" ? "Escalation required" : "Response blocked"}</span>
-              <span className="confidence" title="Qualitative model estimate, not a calibrated probability.">{result.decision === "blocked" ? "No usable draft" : `Draft quality: ${result.confidence >= 0.85 ? "High" : result.confidence >= 0.75 ? "Moderate" : "Low"}`}</span>
+              <span className="confidence" title="Qualitative model estimate, not a calibrated probability.">{result.decision === "blocked" ? "No usable draft" : result.decision !== "draft" ? "Human review required" : `Draft quality: ${result.confidence >= 0.85 ? "High" : result.confidence >= 0.75 ? "Moderate" : "Low"}`}</span>
             </div>
             {result.reply.trim() && <div className="reply-actions">
               <button className="secondary-button" type="button" onClick={copyReply}>Copy draft</button>
