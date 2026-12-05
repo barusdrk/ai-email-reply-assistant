@@ -391,7 +391,7 @@ function hasGroundingSupport(
 
 function buildAccountAccessHumanReviewReply(reason:string):string{
   if(reason.includes("potential account-security incident")){
-    return "Thank you for reporting the potential unauthorized access to your account. We've flagged this as a security concern for human review. For your protection, please do not share your password or verification codes by email. Our team must review the issue before providing account-specific guidance.";
+    return "Thank you for reporting the potential unauthorized access to your account. This is a security concern that requires review by your support team. For your protection, please do not share your password or verification codes by email. Account-specific guidance should wait until the issue has been reviewed.";
   }
   if(reason.includes("account is locked")){
     return "Thank you for letting us know that you're locked out of your account. We've flagged this account-access issue for human review. Our team must review the issue before providing account-specific guidance.";
@@ -404,7 +404,19 @@ function buildAccountAccessHumanReviewReply(reason:string):string{
 
 function buildGroundedHumanReviewReply(
   knowledgeBase:KnowledgeBaseItem[],
+  customerMessage="",
 ):string{
+  const source=getKnowledgeSource(knowledgeBase);
+  if(/\b(price|pricing|subscription|plans?|monthly cost|how much)\b/i.test(customerMessage)&&!/\b(price|pricing|subscription fee|monthly fee|\$\s?\d|€\s?\d)\b/i.test(source)){
+    return "Thank you for your interest in our product. The information currently available to us does not include verified pricing or subscription-plan details, so we cannot provide an accurate price. Our team would need to confirm the available plans and pricing before giving you those details.";
+  }
+  if(isRefundRequest(customerMessage,knowledgeBase)){
+    const refundPolicy=knowledgeBase.find((item)=>/refund/i.test(`${item.title} ${item.category??""} ${item.content}`));
+    const deadline=refundPolicy?.content.match(/(?:within|up to)\s+(\d+)\s+days?\s+of\s+purchase/i)?.[1];
+    if(deadline){
+      return `Thank you for contacting us about your refund request. Our documented policy requires refund requests to be submitted within ${deadline} days of purchase. As your purchase was made outside that period, your request requires human review. The information available does not confirm whether an exception can be made.`;
+    }
+  }
   const confirmationArticle=knowledgeBase.find((item)=>{
     const text=`${item.title}\n${item.content}\n${(item.tags??[]).join(" ")}`.toLowerCase();
     return text.includes("support request")&&
@@ -528,7 +540,11 @@ export function normalizeResult(
   const requestedDecision=result.decision;
   const policyIssues=[...new Set([...cleanStringArray(result.policyIssues),...getRefundPolicyIssues(customerMessage,knowledgeBase)])];
   const missingInformation=cleanStringArray(result.missingInformation);
-  const suggestedActions=cleanStringArray(result.suggestedActions);
+  const knowledgeSource=getKnowledgeSource(knowledgeBase).replace(/[^a-z0-9]+/g," ");
+  const suggestedActions=cleanStringArray(result.suggestedActions).filter((action)=>{
+    const normalizedAction=action.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+    return normalizedAction.length>0&&knowledgeSource.includes(normalizedAction);
+  });
 
   const validDecision=
     requestedDecision==="reply"||
@@ -559,9 +575,15 @@ export function normalizeResult(
   }
 
   const refundRequest=isRefundRequest(customerMessage,knowledgeBase);
+  const securityIncident=Boolean(accountAccessReviewReason)&&/potential account-security incident/i.test(accountAccessReviewReason);
+  const pricingQuestion=/\b(price|pricing|subscription|plans?|monthly cost|how much)\b/i.test(customerMessage);
   const category=refundRequest
     ?"refund"
-    :typeof result.category==="string"&&[
+    :securityIncident
+      ?"account"
+      :pricingQuestion
+        ?"sales"
+        :typeof result.category==="string"&&[
       "account",
       "billing",
       "cancellation",
@@ -571,6 +593,7 @@ export function normalizeResult(
       "shipping",
       "technical",
       "product",
+      "sales",
       "general_support",
     ].includes(result.category)
       ?result.category
@@ -604,10 +627,12 @@ export function normalizeResult(
     accountAccessReviewReason &&
     !accountAccessReviewReason.includes("does not document a password-change procedure")
       ? buildAccountAccessHumanReviewReply(accountAccessReviewReason)
-      : responseAdequacyFailed
-        ? buildGroundedHumanReviewReply(knowledgeBase)
-        : groundedReply ||
-          (needsHuman ? buildGroundedHumanReviewReply(knowledgeBase) : "");
+      : needsHuman && (refundRequest || /\b(price|pricing|subscription|plans?|monthly cost|how much)\b/i.test(customerMessage))
+        ? buildGroundedHumanReviewReply(knowledgeBase,customerMessage)
+        : responseAdequacyFailed
+          ? buildGroundedHumanReviewReply(knowledgeBase,customerMessage)
+          : groundedReply ||
+            (needsHuman ? buildGroundedHumanReviewReply(knowledgeBase,customerMessage) : "");
 
   const reason=
     accountAccessReviewReason ||
