@@ -84,6 +84,60 @@ describe("Anna Edition production support logic", () => {
     expect(result.reply).not.toMatch(/we will issue a refund|refund has been approved/i);
   });
 
+  it("uses a transparent pricing response when pricing is absent from the knowledge base", () => {
+    const productKnowledge = [{
+      title: "Product overview",
+      category: "business",
+      content: "Cloud-based support platform that organizes customer inquiries and helps agents create AI-suggested email replies grounded in company knowledge. Agents review and edit every reply."
+    }];
+    const result = normalizeResult(
+      modelResult({ decision: "human_review", needsHuman: true, category: "general_support", reply: "We've received your message." }),
+      productKnowledge,
+      "Could you tell me your monthly pricing and subscription plans?"
+    );
+    expect(result.decision).toBe("human_review");
+    expect(result.category).toBe("sales");
+    expect(result.reply).toMatch(/does not include verified pricing|cannot provide an accurate price/i);
+    expect(result.reply).not.toMatch(/we've received your message/i);
+  });
+
+  it("classifies suspected account compromise as account and avoids claiming an escalation action occurred", () => {
+    const result = normalizeResult(
+      modelResult({ category: "general_support" }),
+      knowledgeBase,
+      "My account may have been compromised."
+    );
+    expect(result.decision).toBe("human_review");
+    expect(result.category).toBe("account");
+    expect(result.reply).not.toMatch(/we've flagged|we have escalated|sent to a specialist/i);
+    expect(result.reply).toMatch(/requires review by your support team|security concern/i);
+  });
+
+  it("uses the documented refund window without claiming a specialist handoff", () => {
+    const refundKnowledge = [{
+      title: "Refund policy",
+      category: "refund",
+      content: "Refund requests must be submitted within 30 days of purchase. Exceptions are not documented."
+    }];
+    const result = normalizeResult(
+      modelResult({ decision: "human_review", needsHuman: true, reply: "I have shared your request with a specialist." }),
+      refundKnowledge,
+      "I purchased this 45 days ago. Can I make an exception and get a refund?"
+    );
+    expect(result.decision).toBe("human_review");
+    expect(result.reply).toMatch(/within 30 days of purchase/i);
+    expect(result.reply).not.toMatch(/shared your request|sent to a specialist|we've escalated/i);
+  });
+
+  it("removes suggested actions that are not explicitly supported by the knowledge base", () => {
+    const result = normalizeResult(
+      modelResult({ suggestedActions: ["Review the customer's account standing", "Restart the application to refresh the connection"] }),
+      knowledgeBase,
+      "How do I refresh the connection?"
+    );
+    expect(result.suggestedActions).toEqual(["Restart the application to refresh the connection"]);
+  });
+
   it("does not invent delivery estimates absent from the knowledge base", () => {
     const shippingKnowledge = [{
       title: "Shipping",
