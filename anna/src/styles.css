@@ -68,3 +68,7 @@ button:not(:disabled):active { transform: translateY(1px); }
 footer { padding: 22px 4px 8px; color: #8993a3; text-align: center; font-size: 10px; }
 @media (max-width: 850px) { .workspace { grid-template-columns: 1fr; } .result-panel { position: static; } }
 @media (max-width: 520px) { .app-shell { padding: 12px; } .panel { padding: 16px; } .connection { display: none; } .settings-grid { grid-template-columns: 1fr; } .intro { padding: 22px 0 16px; } }
+
+.reply-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; }
+.copy-status { color: var(--muted); font-size: 11px; }
+.confidence { cursor: help; }
