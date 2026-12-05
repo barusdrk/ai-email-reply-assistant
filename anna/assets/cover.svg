@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">AI Email Reply Assistant — policy-aware customer support</title>
+  <desc id="desc">A polished navy and cyan cover illustration showing a customer email transformed into a reviewed support reply.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07152f"/><stop offset=".58" stop-color="#0b2450"/><stop offset="1" stop-color="#123e63"/></linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18345b"/><stop offset="1" stop-color="#102849"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="30"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1300" cy="210" r="220" fill="#0ea5e9" opacity=".16" filter="url(#glow)"/>
+  <circle cx="260" cy="760" r="210" fill="#22d3ee" opacity=".10" filter="url(#glow)"/>
+  <g opacity=".13" stroke="#7dd3fc" fill="none"><path d="M0 690 520 170M110 900 840 170M1000 900 1600 300"/><circle cx="1290" cy="440" r="280"/><circle cx="1290" cy="440" r="340"/></g>
+  <g transform="translate(145 205)">
+    <rect width="600" height="470" rx="34" fill="url(#panel)" stroke="#4b7097" stroke-width="2"/>
+    <rect x="38" y="38" width="524" height="58" rx="16" fill="#0b1c38"/>
+    <circle cx="70" cy="67" r="8" fill="#22d3ee"/><circle cx="98" cy="67" r="8" fill="#60a5fa"/><circle cx="126" cy="67" r="8" fill="#94a3b8"/>
+    <rect x="42" y="133" width="70" height="70" rx="18" fill="#0e7490"/>
+    <path d="M58 156h38v25H58zM58 156l19 15 19-15" fill="none" stroke="#ecfeff" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="135" y="139" width="250" height="13" rx="6" fill="#e2e8f0"/>
+    <rect x="135" y="164" width="180" height="9" rx="4" fill="#7c9bbd"/>
+    <rect x="42" y="232" width="480" height="12" rx="6" fill="#7c9bbd" opacity=".7"/>
+    <rect x="42" y="262" width="435" height="12" rx="6" fill="#7c9bbd" opacity=".55"/>
+    <rect x="42" y="292" width="455" height="12" rx="6" fill="#7c9bbd" opacity=".55"/>
+    <rect x="42" y="350" width="220" height="56" rx="14" fill="#0b1c38" stroke="#31577e"/>
+    <text x="66" y="385" font-family="Arial,sans-serif" font-size="19" fill="#bae6fd">CUSTOMER MESSAGE</text>
+  </g>
+  <path d="M790 440h115" stroke="url(#cyan)" stroke-width="10" stroke-linecap="round"/>
+  <path d="m880 410 34 30-34 30" fill="none" stroke="#22d3ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(960 250)">
+    <rect width="485" height="390" rx="34" fill="#f8fafc"/>
+    <rect x="34" y="34" width="417" height="48" rx="13" fill="#e2e8f0"/>
+    <text x="58" y="65" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#17345b">SUGGESTED SUPPORT REPLY</text>
+    <rect x="38" y="118" width="405" height="12" rx="6" fill="#64748b"/>
+    <rect x="38" y="148" width="360" height="12" rx="6" fill="#94a3b8"/>
+    <rect x="38" y="178" width="382" height="12" rx="6" fill="#94a3b8"/>
+    <rect x="38" y="208" width="320" height="12" rx="6" fill="#94a3b8"/>
+    <rect x="38" y="258" width="190" height="46" rx="13" fill="#cffafe"/>
+    <circle cx="62" cy="281" r="9" fill="#0891b2"/>
+    <text x="82" y="288" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#155e75">POLICY CHECKED</text>
+    <path d="m385 255 20 20 36-42" fill="none" stroke="#0891b2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="38" y="350" font-family="Arial,sans-serif" font-size="16" fill="#64748b">Human review stays in control</text>
+  </g>
+  <g transform="translate(1280 150)">
+    <path d="m0 0 18 42 42 18-42 18-18 42-18-42-42-18 42-18z" fill="#22d3ee"/>
+  </g>
+  <text x="145" y="120" font-family="Arial,sans-serif" font-size="25" letter-spacing="7" font-weight="700" fill="#67e8f9">AI EMAIL REPLY ASSISTANT</text>
+  <text x="145" y="780" font-family="Arial,sans-serif" font-size="40" font-weight="700" fill="#f8fafc">Thoughtful replies. Grounded in your business.</text>
+  <text x="145" y="830" font-family="Arial,sans-serif" font-size="23" fill="#bfdbfe">Policy-aware drafting • Risk flags • Human review • Never sends automatically</text>
+</svg>
