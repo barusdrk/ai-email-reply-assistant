@@ -262,6 +262,14 @@ function parsePolicyAssessment(raw: string): PolicyAssessment {
   };
 }
 
+function filterSupportedSuggestions(values: string[], knowledgeBase: KnowledgeBaseItem[], policies: string): string[] {
+  const source = [...knowledgeBase.map(item => `${item.title} ${item.content} ${(item.tags ?? []).join(" ")}`), policies].join(" ").toLowerCase().replace(/[^a-z0-9]+/g, " ");
+  return [...new Set(values.map(value => value.trim()).filter(Boolean))].filter(value => {
+    const normalized = value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    return normalized.length > 0 && source.includes(normalized);
+  }).slice(0, 10);
+}
+
 function deterministicPolicyWarnings(customerMessage: string): string[] {
   const text = customerMessage.toLowerCase();
   const warnings: string[] = [];
@@ -399,7 +407,7 @@ export async function generateSupportReply(anna: AnnaLlm, input: SupportInput): 
           ? "The independent policy assessment identified a warning requiring human review."
           : normalized.reason,
     policyIssues: [...new Set([...normalized.policyIssues, ...violations])],
-    suggestedActions: [...new Set([...normalized.suggestedActions, ...suggestions])]
+    suggestedActions: filterSupportedSuggestions([...normalized.suggestedActions, ...suggestions], knowledgeBase, input.policies)
   };
 
   return mapResult(assessedResult, assessmentChecks);
