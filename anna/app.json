@@ -5,5 +5,7 @@
   "tagline": "Generate accurate customer-support replies grounded in your business knowledge.",
   "description": "An AI customer-support assistant that drafts helpful, policy-aware email responses from the customer message, conversation context, company knowledge base and support policies. It highlights uncertainty and recommends human review for sensitive or risky cases. The initial Anna edition generates drafts only and never sends email.",
   "homepage_url": "https://ai-email-reply-assistant-client.vercel.app",
-  "support_url": "https://github.com/barusdrk/ai-email-reply-assistant/issues"
+  "support_url": "https://github.com/barusdrk/ai-email-reply-assistant/issues",
+  "privacy_policy_url": "https://github.com/barusdrk/ai-email-reply-assistant/blob/feature/anna-founding-builder/anna/privacy-policy.md",
+  "cover_image_url": "https://raw.githubusercontent.com/barusdrk/ai-email-reply-assistant/feature/anna-founding-builder/anna/assets/cover.svg"
 }
