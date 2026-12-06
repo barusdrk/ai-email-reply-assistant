@@ -7,8 +7,8 @@ interface AnnaRuntime {
     complete(args: { messages: Array<{ role: "user"; content: { type: "text"; text: string } }>; maxTokens: number }): Promise<{ content: { text: string }; stopReason: string }>;
   };
   storage: {
-    get(args: { key: string }): Promise<{ value?: unknown }>;
-    set(args: { key: string; value: unknown }): Promise<unknown>;
+    get(args: { scope: "app"; key: string }): Promise<{ exists: boolean; value?: unknown; etag?: string }>;
+    set(args: { scope: "app"; key: string; value: unknown; if_match?: string }): Promise<unknown>;
   };
   window: { set_title(args: { title: string }): Promise<unknown> };
 }
@@ -50,13 +50,14 @@ export default function App() {
         setAnna(runtime);
         await runtime.window.set_title({ title: "AI Support Reply Assistant" });
         try {
-          const stored = await runtime.storage.get({ key: "business_settings" });
-          const settings = stored.value as { knowledgeBase?: string; policies?: string; tone?: string; length?: string } | undefined;
-          if (settings) {
-            if (settings.knowledgeBase) setKnowledgeBase(settings.knowledgeBase);
-            if (settings.policies) setPolicies(settings.policies);
-            if (settings.tone) setTone(settings.tone);
-            if (settings.length) setLength(settings.length);
+          const stored = await runtime.storage.get({ scope: "app", key: "business_settings" });
+          if (stored.exists && stored.value && typeof stored.value === "object") {
+            const settings = stored.value as { knowledgeBase?: string; policies?: string; tone?: string; length?: string };
+            if (typeof settings.knowledgeBase === "string") setKnowledgeBase(settings.knowledgeBase);
+            if (typeof settings.policies === "string") setPolicies(settings.policies);
+            if (typeof settings.tone === "string") setTone(settings.tone);
+            if (typeof settings.length === "string") setLength(settings.length);
+            setSaved(true);
           }
         } catch {
           setSaved(false);
@@ -74,10 +75,21 @@ export default function App() {
     if (!anna) return;
     setError("");
     try {
+      const value = { knowledgeBase, policies, tone, length };
+      const current = await anna.storage.get({ scope: "app", key: "business_settings" });
+      if (current.exists && !current.etag) {
+        throw new Error("Existing settings were found but Anna did not return a storage version. Reload the app and try again.");
+      }
       await anna.storage.set({
+        scope: "app",
         key: "business_settings",
-        value: { knowledgeBase, policies, tone, length }
+        value,
+        ...(current.exists && current.etag ? { if_match: current.etag } : {})
       });
+      const verified = await anna.storage.get({ scope: "app", key: "business_settings" });
+      if (!verified.exists || JSON.stringify(verified.value) !== JSON.stringify(value)) {
+        throw new Error("Anna did not confirm the saved settings. Please try again.");
+      }
       setSaved(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not save business settings.");
