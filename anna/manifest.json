@@ -14,6 +14,11 @@
       "entry": "index.html",
       "external_origins": []
     },
+    "host_api": {
+      "llm": ["complete"],
+      "storage": ["get", "set"],
+      "window": ["set_title"]
+    },
     "views": [
       {
         "name": "main",
