@@ -2,16 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 // The Anna host injects this SDK at runtime; it is intentionally unavailable to local npm installs.
 import { AnnaAppRuntime } from "/static/anna-apps/_sdk/latest/index.js";
 
-interface AnnaRuntime {
-  llm: {
-    complete(args: { messages: Array<{ role: "user"; content: { type: "text"; text: string } }>; maxTokens: number }): Promise<{ content: { text: string }; stopReason: string }>;
-  };
-  storage: {
-    get(args: { scope: "app"; key: string }): Promise<{ exists: boolean; value?: unknown; etag?: string }>;
-    set(args: { scope: "app"; key: string; value: unknown; if_match?: string }): Promise<unknown>;
-  };
-  window: { set_title(args: { title: string }): Promise<unknown> };
-}
+type AnnaRuntime = Awaited<ReturnType<typeof AnnaAppRuntime.connect>>;
 import { generateSupportReply, type SupportResult } from "./supportEngine";
 
 const DEFAULT_KNOWLEDGE = [
@@ -56,7 +47,7 @@ export default function App() {
         }
         try {
           const stored = await runtime.storage.get({ scope: "app", key: "business_settings" });
-          if (stored.exists && stored.value && typeof stored.value === "object") {
+          if (stored.value && typeof stored.value === "object") {
             const settings = stored.value as { knowledgeBase?: string; policies?: string; tone?: string; length?: string };
             if (typeof settings.knowledgeBase === "string") setKnowledgeBase(settings.knowledgeBase);
             if (typeof settings.policies === "string") setPolicies(settings.policies);
@@ -83,18 +74,13 @@ export default function App() {
     setStorageError("");
     try {
       const value = { knowledgeBase, policies, tone, length };
-      const current = await anna.storage.get({ scope: "app", key: "business_settings" });
-      if (current.exists && !current.etag) {
-        throw new Error("Existing settings were found but Anna did not return a storage version. Reload the app and try again.");
-      }
       await anna.storage.set({
         scope: "app",
         key: "business_settings",
-        value,
-        ...(current.exists && current.etag ? { if_match: current.etag } : {})
+        value
       });
       const verified = await anna.storage.get({ scope: "app", key: "business_settings" });
-      if (!verified.exists || JSON.stringify(verified.value) !== JSON.stringify(value)) {
+      if (JSON.stringify(verified.value) !== JSON.stringify(value)) {
         throw new Error("Anna did not confirm the saved settings. Please try again.");
       }
       setSaved(true);
