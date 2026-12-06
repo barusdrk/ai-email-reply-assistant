@@ -40,6 +40,7 @@ export default function App() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [storageError, setStorageError] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
 
   useEffect(() => {
@@ -48,7 +49,11 @@ export default function App() {
       .then(async (runtime: AnnaRuntime) => {
         if (!active) return;
         setAnna(runtime);
-        await runtime.window.set_title({ title: "AI Support Reply Assistant" });
+        try {
+          await runtime.window.set_title({ title: "AI Support Reply Assistant" });
+        } catch {
+          // Window title support is optional for app operation; do not block storage initialization.
+        }
         try {
           const stored = await runtime.storage.get({ scope: "app", key: "business_settings" });
           if (stored.exists && stored.value && typeof stored.value === "object") {
@@ -59,8 +64,9 @@ export default function App() {
             if (typeof settings.length === "string") setLength(settings.length);
             setSaved(true);
           }
-        } catch {
+        } catch (cause) {
           setSaved(false);
+          setStorageError(cause instanceof Error ? cause.message : "Could not load saved business settings from Anna storage.");
         }
       })
       .catch((cause: unknown) => {
@@ -74,6 +80,7 @@ export default function App() {
   async function saveSettings() {
     if (!anna) return;
     setError("");
+    setStorageError("");
     try {
       const value = { knowledgeBase, policies, tone, length };
       const current = await anna.storage.get({ scope: "app", key: "business_settings" });
@@ -91,8 +98,10 @@ export default function App() {
         throw new Error("Anna did not confirm the saved settings. Please try again.");
       }
       setSaved(true);
+      setStorageError("");
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not save business settings.");
+      setSaved(false);
+      setStorageError(cause instanceof Error ? cause.message : "Could not save business settings to Anna storage.");
     }
   }
 
@@ -174,6 +183,7 @@ export default function App() {
           <div className="action-row">
             <button className="secondary-button" type="button" onClick={saveSettings} disabled={!anna}>Save business settings</button>
             {saved && <span className="saved-label">Settings saved</span>}
+            {storageError && <span className="notice error" role="alert">{storageError}</span>}
           </div>
           <button className="primary-button" type="button" onClick={generate} disabled={!canGenerate}>{loading ? <><span className="spinner"/> Generating reply…</> : "Generate support reply"}</button>
           <p className="privacy-note">Customer messages and context are sent to Anna’s hosted AI for reply generation. This app does not save them to its app storage; business settings are saved to your Anna app storage. Data handling for AI processing is subject to Anna’s platform policies.</p>
