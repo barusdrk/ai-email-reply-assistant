@@ -35,7 +35,7 @@ npm install
 npm run dev
 ```
 
-The Anna CLI starts the local app harness. Use the same CLI version documented by the Anna Developer Hub.
+The `dev` script starts the local harness with Anna Persistent Storage (APS) enabled by default (`anna-app dev --storage aps`). Authenticate the CLI with the same Anna account and host used by the Developer Console before starting the app. This ensures local testing exercises persistent app-scoped settings rather than the offline legacy storage mode. Use the same CLI version documented by the Anna Developer Hub.
 
 ## Build and validate
 
