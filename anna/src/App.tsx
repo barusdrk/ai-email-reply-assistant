@@ -46,7 +46,7 @@ export default function App() {
           // Window title support is optional for app operation; do not block storage initialization.
         }
         try {
-          const stored = await runtime.storage.get({ scope: "app", key: "business_settings" });
+          const stored = await runtime.storage.get({ key: "business_settings" });
           if (stored.value && typeof stored.value === "object") {
             const settings = stored.value as { knowledgeBase?: string; policies?: string; tone?: string; length?: string };
             if (typeof settings.knowledgeBase === "string") setKnowledgeBase(settings.knowledgeBase);
@@ -75,11 +75,10 @@ export default function App() {
     try {
       const value = { knowledgeBase, policies, tone, length };
       await anna.storage.set({
-        scope: "app",
         key: "business_settings",
         value
       });
-      const verified = await anna.storage.get({ scope: "app", key: "business_settings" });
+      const verified = await anna.storage.get({ key: "business_settings" });
       if (JSON.stringify(verified.value) !== JSON.stringify(value)) {
         throw new Error("Anna did not confirm the saved settings. Please try again.");
       }
