@@ -1,7 +1,6 @@
 {
   "schema": 4,
   "system_prompt_addendum": "When the user asks for help replying to a customer email, open the AI Email Reply Assistant app. Help the user provide the customer's message and relevant business knowledge, then generate a draft that follows the business's stated policies. Never claim an email was sent. The app only drafts replies; the user remains responsible for reviewing and sending them.",
-  "host_capabilities": ["aps.kv"],
   "tags": [
     "customer-support",
     "email",
