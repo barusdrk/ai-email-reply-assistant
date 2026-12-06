@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "anna-app dev",
+    "dev": "anna-app dev --storage aps",
     "build": "vite build",
     "validate": "anna-app validate --strict",
     "validate:manifest": "anna-app validate",
